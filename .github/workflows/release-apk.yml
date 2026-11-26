@@ -74,9 +74,12 @@ jobs:
           name: beamo-release-apk
           path: apk
 
+      - name: Rename APK
+        run: mv apk/app-release.apk "apk/Beamo.${{ github.ref_name }}.apk"
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           name: ${{ github.event.repository.name }} ${{ github.ref_name }}
-          files: apk/app-release.apk
+          files: apk/Beamo.${{ github.ref_name }}.apk
           generate_release_notes: true
